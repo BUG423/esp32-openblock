@@ -31,7 +31,8 @@
 
 - **⚡ 轻量原生体验**：直接利用系统原生 Webview 渲染，相比传统框架体积更小、内存占用极低、启动迅速。
 - **🔌 原生硬件级直连**：内置 Rust 编写的高性能通信中间件（`openblock-link-rs`），原生支持 USB 串口自动识别、实时通信与固件高速直连烧录。
-- **📥 下载与使用**：前往仓库 **[Releases 发布页面](https://github.com/BUG423/esp32-openblock/releases)** 即可下载适用于 Windows / Linux / macOS 的独立安装程序与运行文件。
+- **📥 下载与使用**：[v2.5.0](https://github.com/BUG423/esp32-openblock/releases/tag/v2.5.0) 提供 Linux x86_64 的 AppImage、DEB、RPM 和 tar.gz 包。其他版本支持的平台请查看 [Releases](https://github.com/BUG423/esp32-openblock/releases) 中的实际附件。
+- **🛠️ 跨平台构建**：[桌面端工作流](.github/workflows/desktop.yml) 包含 Windows、Linux 与 macOS 的构建配置。
 
 ---
 
@@ -61,6 +62,18 @@
   - **实时调试模式**：积木与开发板建立实时在线通信，即时验证算法逻辑。
   - **代码生成与脱机运行**：生成完整可烧录脚本，脱机独立运行。
 - **🌍 完整国际化**：内置全中文交互界面，专为创客与教学场景深度适配。
+
+---
+
+## 🚀 本地预览与验证
+
+仓库已包含 [Web 构建产物](build/)。安装 Python 3 后，在仓库根目录启动本地静态服务。
+
+```bash
+python3 -m http.server 8080 --bind 127.0.0.1 --directory build
+```
+
+打开 [本地工作区](http://127.0.0.1:8080/)，选择开发板，拖入积木并检查代码预览是否同步更新。构建命令见 [package.json](package.json)，线上部署步骤见 [Pages 工作流](.github/workflows/pages.yml)。
 
 ---
 
